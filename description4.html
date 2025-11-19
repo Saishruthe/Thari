@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thari</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    body {
+      background-color: #f7fff7;
+      padding-top: 70px; 
+      padding-bottom: 70px; 
+    }
+    .product-img {
+      width: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .navbar {
+      background-color: rgb(33, 226, 33);
+      color: black;
+    }
+    .fa-bell, .fa-cart-shopping, .fa-heart {
+      color: wheat;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-sm navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand text-dark fw-bold" href="#">Thari</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="#">Home</a>
+          </li>
+        </ul>
+
+        <form class="d-flex">
+          <input class="form-control me-2" type="text" placeholder="Search">
+          <button class="btn btn-secondary" type="button">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <div class="container mt-4">
+    <div id="product-container" class="row justify-content-center"></div>
+  </div>
+  <script>
+    const products = [
+      { 
+        id: 1, 
+        name: "Lehenga Set 1", 
+        price: "Rs.1999", 
+        image: "images/lehe1.jpg", 
+        description: "Traditional and Elengant Lehenga made with high-quality fabric for comfort and style." 
+      },
+      { 
+        id: 2, 
+        name: "Lehenga Set 2",
+        price: "Rs.1099", 
+        image: "images/lehe2.jpg",
+        description: "Stylish floral Lehenga set suitable for your big day and events."
+      },
+      { 
+        id: 3,
+        name: "Lehenga Set 3",
+        price: "Rs.1499",
+        image: "images/lehe3.jpg",
+        description: "Trendy fashion Lehenga crafted with Desingner material."
+      },
+      { 
+        id: 4,
+        name: "Lehenga Set 4",
+        price: "Rs.1299", 
+        image: "images/lehe4.jpg", 
+        description: "Beautiful Lehenga with premium stitching." 
+      },
+      { 
+        id: 5, 
+        name: "Lehenga Set 5", 
+        price: "Rs.1899", 
+        image: "images/lehe5.jpg", 
+        description: "Elegant printed Lehenga perfect for your Grand events." 
+      },
+      { 
+        id: 6, 
+        name: "Lehenga set 6", 
+        price: "Rs.1550", 
+        image: "images/lehe6.jpg", 
+        description: "Traditional Lehenga with modern design." 
+      },
+      { 
+        id: 7, 
+        name: "Lehenga set 7", 
+        price: "Rs.2049", 
+        image: "images/lehe7.jpg", 
+        description: "Bright Lehenga for a stylish look." 
+      },
+      { 
+        id: 8, 
+        name: "Lehenga set 8", 
+        price: "Rs.2399", 
+        image: "images/lehe8.jpg", 
+        description: "Elegant Lehenga for a classy appearance." 
+      },
+      { 
+        id: 9, 
+        name: "Co-Ord set 9", 
+        price: "Rs.3499", 
+        image: "images/lehe9.jpg", 
+        description: "Premium stitched Lehenga set with a rich tone." 
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const product = products.find(p => p.id == id);
+    const container = document.getElementById("product-container");
+
+    if (product) {
+      container.innerHTML = `
+        <div class="col-md-6">
+          <img src="${product.image}" class="product-img">
+        </div>
+
+        <div class="col-md-6">
+          <h2>${product.name}</h2>
+          <h4 class="text-success">${product.price}</h4>
+          <p class="mt-3">${product.description}</p>
+
+          <button class="btn btn-dark mt-3">Add to Cart</button>
+          <button class="btn btn-outline-danger mt-3">Add to Wishlist</button>
+        </div>
+      `;
+    } else {
+      container.innerHTML = `<h3 class="text-center text-danger">Product not found</h3>`;
+    }
+  </script>
+  <nav class="navbar navbar-dark bg-dark fixed-bottom">
+    <div class="container-fluid justify-content-around">
+      <a href="#" class="nav-link"><i class="fa-solid fa-heart"></i></a>
+      <a href="#" class="nav-link"><i class="fa-regular fa-bell"></i></a>
+      <a href="#" class="nav-link"><i class="fa-solid fa-cart-shopping"></i></a>
+    </div>
+  </nav>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
